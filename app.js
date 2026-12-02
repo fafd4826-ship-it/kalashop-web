@@ -44,9 +44,6 @@ async function load() {
     }
 
     list.innerHTML = items.map(i => {
-      const isHighQuality = i.quality_score >= 80;
-      const badgeClass = isHighQuality ? 'quality-badge' : 'quality-badge low';
-      
       const days = Math.floor(i.age_days);
       let ageText = `${days} дн.`;
       if (days >= 30 && days < 365) ageText = `${Math.floor(days / 30)} мес.`;
@@ -63,9 +60,6 @@ async function load() {
                 <div class="country-name">${i.country}</div>
                 <div class="phone-prefix">${i.phone_prefix}</div>
               </div>
-            </div>
-            <div class="${badgeClass}">
-              🛡 ${i.quality_score}%
             </div>
           </div>
           
