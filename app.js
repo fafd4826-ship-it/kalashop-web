@@ -11,7 +11,7 @@ const API_URL = "https://kalashop-server.onrender.com/api/catalog";
 const BUY_URL = "https://kalashop-server.onrender.com/api/buy";
 const PING_URL = "https://kalashop-server.onrender.com/api/ping";
 
-// СЛОВАРЬ ПРЕМИУМ-ЭМОДЗИ
+// СЛОВАРЬ ФЛАГОВ
 const EMOJI_FLAGS = {
   "RU": "5467784510756104319", "UZ": "5465199760782665460", "UA": "5465590473957582883", "BY": "5382296227566070960",
   "IN": "5465372890914369262", "JP": "5465267131639670204", "MC": "5465395830334696186", "US": "5465318847340882369",
@@ -52,23 +52,42 @@ const EMOJI_FLAGS = {
   "LR": "5422472309430565696", "LS": "5422463216984798091", "MN": "5422389446626524013"
 };
 
+// СЛОВАРЬ ЦИФР
 const EMOJI_NUMS = {
   "0": "5393456223343355253", "1": "5395463699647440535", "2": "5395758781080546425", "3": "5395813043697365091",
   "4": "5395425753611381482", "5": "5393581623503497089", "6": "5395872898361599402", "7": "5395483456497003640",
   "8": "5395816075944272909", "9": "5395519100430591187"
 };
 
+// СЛОВАРЬ АНГЛИЙСКИХ БУКВ
+const EMOJI_LETTERS = {
+  "A": "5060089352978170783", "B": "5057895191625598055", "C": "5059998669038683459", "D": "5057634890837656776",
+  "E": "5060147721583723525", "F": "5057976293493048784", "G": "5057897227440096449", "H": "5060023747352724541",
+  "I": "5059861620927235352", "J": "5057688346000622602", "K": "5059984710394971198", "L": "5060138251180835932",
+  "M": "5059896281313313579", "N": "5060280809735324898", "O": "5060242399842796842", "P": "5060357127009207586",
+  "Q": "5057897459368330516", "R": "5060283339471061897", "S": "5060165120496239687", "T": "5057835921076913077",
+  "U": "5057998958035469512", "V": "5060331026492949862", "W": "5060041687431120084", "X": "5060214220562367689",
+  "Y": "5057545937769989509", "Z": "5057660235439670341"
+};
+
 const EMOJI_STAR = "5429445545317907779"; // Звезда
 
-function getCustomEmoji(code, isNumber = false) {
-  const dict = isNumber ? EMOJI_NUMS : EMOJI_FLAGS;
-  const id = dict[code.toUpperCase()];
-  if (!id) return code; // Если нет в словаре, возвращаем текст
-  return `<tg-emoji emoji-id="${id}">${code}</tg-emoji>`;
+function getCustomEmoji(char, type) {
+  let id = null;
+  if (type === 'flag') id = EMOJI_FLAGS[char.toUpperCase()];
+  else if (type === 'num') id = EMOJI_NUMS[char];
+  else if (type === 'letter') id = EMOJI_LETTERS[char.toUpperCase()];
+  
+  if (!id) return char; 
+  return `<tg-emoji emoji-id="${id}">${char}</tg-emoji>`;
 }
 
 function formatPrice(price) {
-  return String(price).split('').map(char => getCustomEmoji(char, true)).join('');
+  return String(price).split('').map(char => getCustomEmoji(char, 'num')).join('');
+}
+
+function formatCountry(country) {
+  return country.split('').map(char => getCustomEmoji(char, 'letter')).join('');
 }
 
 function switchTab(category, btn) {
@@ -109,9 +128,9 @@ async function load() {
         <div class="card">
           <div class="card-header">
             <div class="country-info">
-              <div class="flag">${getCustomEmoji(i.country)}</div>
+              <div class="flag">${getCustomEmoji(i.country, 'flag')}</div>
               <div>
-                <div class="country-name">${i.country}</div>
+                <div class="country-name">${formatCountry(i.country)}</div>
                 <div class="phone-prefix">${i.phone_prefix}</div>
               </div>
             </div>
