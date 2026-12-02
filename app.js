@@ -1,5 +1,6 @@
 const tg = window.Telegram.WebApp;
 tg.ready();
+tg.expand();
 
 const list = document.getElementById('list');
 const input = document.getElementById('search');
@@ -25,75 +26,71 @@ function switchTab(category, btn) {
 
 async function load() {
   const q = encodeURIComponent(input.value.trim());
-  list.innerHTML = '<div style="color: #2ea6ff; text-align: center; margin-top: 20px;">Пробуждение сервера...</div>';
+  list.innerHTML = '<div class="loading">Загрузка каталога...</div>';
   
   try {
     await fetch(PING_URL);
-    
-    list.innerHTML = '<div style="color: #2ea6ff; text-align: center; margin-top: 20px;">Загрузка каталога...</div>';
     const r = await fetch(`${API_URL}?category=${currentCategory}&country=${q}&q=${q}`);
     const data = await r.json();
     
     let items = data.items;
     
-    if (sortSelect.value === 'low') {
-        items.sort((a, b) => a.price_stars - b.price_stars);
-    } else if (sortSelect.value === 'high') {
-        items.sort((a, b) => b.price_stars - a.price_stars);
-    }
+    if (sortSelect.value === 'low') items.sort((a, b) => a.price_stars - b.price_stars);
+    else if (sortSelect.value === 'high') items.sort((a, b) => b.price_stars - a.price_stars);
     
     if (items.length === 0) {
-      list.innerHTML = '<div style="color: #888; text-align: center; margin-top: 20px;">Ничего не найдено</div>';
+      list.innerHTML = '<div class="empty">Ничего не найдено</div>';
       return;
     }
 
     list.innerHTML = items.map(i => {
-      const badgeColor = i.quality_score >= 80 ? '#1b4332' : '#4a3b1a';
-      const textColor = i.quality_score >= 80 ? '#40c057' : '#f5c518';
+      const isHighQuality = i.quality_score >= 80;
+      const badgeClass = isHighQuality ? 'quality-badge' : 'quality-badge low';
       
       const days = Math.floor(i.age_days);
-      let ageText = `Отлега: ${days} дн.`;
-      if (days >= 30 && days < 365) ageText = `Отлега: ${Math.floor(days / 30)} мес. (${days} дн.)`;
-      else if (days >= 365) ageText = `Отлега: ${Math.floor(days / 365)} г. (${days} дн.)`;
+      let ageText = `${days} дн.`;
+      if (days >= 30 && days < 365) ageText = `${Math.floor(days / 30)} мес.`;
+      else if (days >= 365) ageText = `${Math.floor(days / 365)} г.`;
 
-      let premText = i.is_premium ? `<br><span style="color: #f5c518; font-weight: bold;">⭐ Premium: ${Math.floor(i.premium_days)} дн.</span>` : '';
+      let premHtml = i.is_premium ? `<span class="premium">⭐ Premium: ${Math.floor(i.premium_days)} дн.</span>` : '';
 
       return `
-        <div class="card" style="border: 1px solid #2a2a2a; border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #0f0f0f; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
-            <div style="display: flex; gap: 8px; align-items: center;">
-              <div style="font-size: 24px;">${getFlagEmoji(i.country)}</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="country-info">
+              <div class="flag">${getFlagEmoji(i.country)}</div>
               <div>
-                <div style="font-weight: bold; font-size: 16px; color: #fff;">${i.country}</div>
-                <div style="color: #888; font-size: 12px;">${i.phone_prefix}</div>
+                <div class="country-name">${i.country}</div>
+                <div class="phone-prefix">${i.phone_prefix}</div>
               </div>
             </div>
-            <div style="background: ${badgeColor}; color: ${textColor}; padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold;">
-              🛡 ${i.quality_score} / 100
+            <div class="${badgeClass}">
+              🛡 ${i.quality_score}%
             </div>
           </div>
           
-          <div style="font-size: 13px; color: #ccc; margin-bottom: 12px; line-height: 1.4;">
-            <span style="color: #2ea6ff; font-weight: bold;">${ageText}</span>
-            ${premText}<br>${i.description}
+          <div class="details">
+            <span>Отлега: <span class="highlight">${ageText}</span></span>
+            ${premHtml}
+            <span>${i.description}</span>
           </div>
           
-          <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #222; padding-top: 12px;">
-            <button style="background: #28a745; color: white; border: none; padding: 10px 24px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer;" onclick="buy(${i.item_id}, ${i.price_stars})">Купить</button>
-            <div style="color: #FFD700; font-weight: 900; font-size: 20px; text-shadow: 0 0 10px rgba(255,215,0,0.3);">${i.price_stars} ⭐</div>
+          <div class="card-footer">
+            <div class="price">${i.price_stars} <span>⭐</span></div>
+            <button class="buy-btn" onclick="buy(${i.item_id}, ${i.price_stars})">Купить</button>
           </div>
         </div>
       `;
     }).join('');
   } catch (e) {
-    list.innerHTML = `<div style="color: #ff4d4d; text-align: center; padding: 20px;">Ошибка загрузки. Подождите 30 секунд и обновите.</div>`;
+    list.innerHTML = `<div class="error">Ошибка загрузки. Попробуйте позже.</div>`;
   }
 }
 
 async function buy(itemId, price) {
   tg.showPopup({
-    title: 'ТЕСТОВЫЙ РЕЖИМ',
-    message: `Отправить запрос на покупку БЕЗ звезд?`,
+    title: 'Подтверждение',
+    message: `Купить аккаунт за ${price} ⭐?`,
     buttons: [
       {id: 'cancel', type: 'cancel', text: 'Отмена'},
       {id: 'ok', type: 'default', text: 'Купить'}
@@ -101,12 +98,12 @@ async function buy(itemId, price) {
   }, async function(id) {
     if (id === 'ok') {
       try {
-        // Отправляем запрос (сервер ответит моментально)
         const res = await fetch(BUY_URL, {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({
             user_id: tg.initDataUnsafe.user.id,
+            username: tg.initDataUnsafe.user.username || "unknown",
             item_id: itemId,
             price: price
           })
@@ -114,10 +111,12 @@ async function buy(itemId, price) {
         
         const data = await res.json();
         
-        if (data.error) {
+        if (data.error === "no_money") {
+          tg.showAlert(`❌ Недостаточно средств.\nВаш баланс: ${data.msg}`);
+        } else if (data.error) {
           tg.showAlert(`❌ Ошибка: ${data.msg}`);
         } else {
-          tg.showAlert("✅ Запрос отправлен! Бот покупает аккаунт, результат придет в чат.");
+          tg.showAlert("✅ Запрос отправлен! Бот покупает аккаунт.");
           tg.close();
         }
       } catch (e) {
