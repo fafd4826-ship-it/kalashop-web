@@ -8,23 +8,41 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
     
     :root {
-      --bg-color: #0f1115;
-      --card-bg: #1c1f26;
+      --card-bg: rgba(28, 31, 38, 0.85); /* Полупрозрачный фон для карточек */
       --text-main: #ffffff;
       --text-muted: #8b92a5;
       --accent: #3b82f6;
       --success: #10b981;
-      --border: #2a2e39;
+      --border: rgba(42, 46, 57, 0.8);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     
     body { 
-      font-family: 'Inter', -apple-system, sans-serif; 
-      background-color: var(--bg-color); 
+      font-family: 'Inter', sans-serif; 
       color: var(--text-main); 
       padding: 16px;
       padding-bottom: 40px;
+      min-height: 100vh;
+      /* Фон: Ночное небо с градиентом */
+      background: linear-gradient(180deg, #0a1128 0%, #1c2541 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Анимация снега */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 1.2em;
+      opacity: 0.7;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh); }
     }
 
     h1 { 
@@ -32,7 +50,9 @@
       font-weight: 700; 
       text-align: center; 
       margin-bottom: 20px;
-      letter-spacing: -0.5px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      position: relative;
+      z-index: 10;
     }
 
     .tabs {
@@ -41,15 +61,17 @@
       margin-bottom: 16px;
       overflow-x: auto;
       padding-bottom: 4px;
-      scrollbar-width: none;
+      position: relative;
+      z-index: 10;
     }
     .tabs::-webkit-scrollbar { display: none; }
     
     .tab-btn { 
-      padding: 10px 18px; 
+      padding: 8px 16px; 
       border-radius: 20px; 
       border: 1px solid var(--border); 
-      background: transparent; 
+      background: rgba(28, 31, 38, 0.6); 
+      backdrop-filter: blur(5px);
       color: var(--text-muted); 
       font-size: 14px; 
       font-weight: 500;
@@ -59,7 +81,7 @@
     }
     .tab-btn.active { 
       background: var(--text-main); 
-      color: var(--bg-color); 
+      color: #0a1128; 
       border-color: var(--text-main);
     }
 
@@ -67,6 +89,8 @@
       display: flex;
       gap: 8px;
       margin-bottom: 20px;
+      position: relative;
+      z-index: 10;
     }
 
     input, select { 
@@ -74,7 +98,8 @@
       padding: 12px 16px; 
       border-radius: 12px; 
       border: 1px solid var(--border); 
-      background: var(--card-bg); 
+      background: rgba(28, 31, 38, 0.7); 
+      backdrop-filter: blur(5px);
       color: var(--text-main); 
       font-size: 14px; 
       outline: none;
@@ -89,7 +114,10 @@
       padding: 16px; 
       margin-bottom: 12px; 
       border: 1px solid var(--border);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 10;
       transition: transform 0.1s;
     }
     .card:active { transform: scale(0.98); }
@@ -165,10 +193,26 @@
       padding: 40px 20px;
       color: var(--text-muted);
       font-size: 14px;
+      position: relative;
+      z-index: 10;
     }
   </style>
 </head>
 <body>
+  <!-- Скрипт для генерации снега -->
+  <script>
+    for (let i = 0; i < 50; i++) {
+      let snow = document.createElement('div');
+      snow.className = 'snowflake';
+      snow.innerHTML = '❄';
+      snow.style.left = Math.random() * 100 + 'vw';
+      snow.style.animationDuration = Math.random() * 3 + 2 + 's';
+      snow.style.opacity = Math.random() * 0.5 + 0.3;
+      snow.style.fontSize = Math.random() * 10 + 10 + 'px';
+      document.body.appendChild(snow);
+    }
+  </script>
+
   <h1>Kalashop</h1>
   
   <div class="tabs">
@@ -189,6 +233,6 @@
 
   <div id="list"></div>
   
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=30"></script>
 </body>
 </html>
