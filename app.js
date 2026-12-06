@@ -106,7 +106,6 @@ function getFlag(country) {
 }
 
 function getCountryName(country) {
-  // Приводим к верхнему регистру и убираем пробелы
   const code = country.toUpperCase().trim();
   const names = COUNTRY_NAMES[code];
   return names ? names[currentLang] : country;
