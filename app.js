@@ -11,26 +11,7 @@ const API_URL = "https://kalashop-server.onrender.com/api/catalog";
 const BUY_URL = "https://kalashop-server.onrender.com/api/buy";
 const PING_URL = "https://kalashop-server.onrender.com/api/ping";
 
-// Флаги (обычные эмодзи, чтобы работали у всех)
-const FLAGS = {
-  "RU": "🇷🇺", "UZ": "🇺🇿", "UA": "🇺🇦", "BY": "🇧🇾", "IN": "🇮🇳", "JP": "🇯🇵", "US": "🇺🇸",
-  "DE": "🇩🇪", "GB": "🇬🇧", "TR": "🇹🇷", "KZ": "🇰🇿", "BR": "🇧🇷", "FR": "🇫🇷", "IT": "🇮🇹",
-  "ES": "🇪🇸", "CA": "🇨🇦", "AU": "🇦🇺", "NL": "🇳🇱", "PL": "🇵🇱", "SE": "🇸🇪", "NO": "🇳🇴",
-  "FI": "🇫🇮", "DK": "🇩🇰", "CH": "🇨🇭", "AT": "🇦🇹", "BE": "🇧🇪", "IE": "🇮🇪", "PT": "🇵🇹",
-  "GR": "🇬🇷", "CZ": "🇨🇿", "RO": "🇷🇴", "HU": "🇭🇺", "BG": "🇧🇬", "HR": "🇭🇷", "RS": "🇷🇸",
-  "SK": "🇸🇰", "SI": "🇸🇮", "LT": "🇱🇹", "LV": "🇱🇻", "EE": "🇪🇪", "MD": "🇲🇩", "GE": "🇬🇪",
-  "AM": "🇦🇲", "AZ": "🇦🇿", "KG": "🇰🇬", "TJ": "🇹🇯", "TM": "🇹🇲", "MN": "🇲🇳", "CN": "🇨🇳",
-  "KR": "🇰🇷", "TH": "🇹🇭", "VN": "🇻🇳", "MY": "🇲🇾", "ID": "🇮🇩", "PH": "🇵🇭", "SG": "🇸🇬",
-  "BD": "🇧🇩", "PK": "🇵🇰", "LK": "🇱🇰", "NP": "🇳🇵", "AF": "🇦🇫", "IR": "🇮🇷", "IQ": "🇮🇶",
-  "SA": "🇸🇦", "AE": "🇦🇪", "QA": "🇶🇦", "KW": "🇰🇼", "BH": "🇧🇭", "OM": "🇴🇲", "JO": "🇯🇴",
-  "IL": "🇮🇱", "LB": "🇱🇧", "SY": "🇸🇾", "YE": "🇾🇪", "EG": "🇪🇬", "LY": "🇱🇾", "TN": "🇹🇳",
-  "DZ": "🇩🇿", "MA": "🇲🇦", "SD": "🇸🇩", "ET": "🇪🇹", "KE": "🇰🇪", "TZ": "🇹🇿", "UG": "🇺🇬",
-  "NG": "🇳🇬", "GH": "🇬🇭", "CI": "🇨🇮", "SN": "🇸🇳", "CM": "🇨🇲", "ZA": "🇿🇦", "ZW": "🇿🇼",
-  "MZ": "🇲🇿", "AO": "🇦🇴", "ZM": "🇿🇲", "MW": "🇲🇼", "MG": "🇲🇬", "MX": "🇲🇽", "GT": "🇬🇹",
-  "HN": "🇭🇳", "SV": "🇸🇻", "NI": "🇳🇮", "CR": "🇨🇷", "PA": "🇵🇦", "CU": "🇨🇺", "DO": "🇩🇴",
-  "HT": "🇭🇹", "JM": "🇯🇲", "TT": "🇹🇹", "CO": "🇨🇴", "VE": "🇻🇪", "EC": "🇪🇨", "PE": "🇵🇪",
-  "BO": "🇧🇴", "CL": "🇨🇱", "AR": "🇦🇷", "UY": "🇺🇾", "PY": "🇵🇾", "BR": "🇧🇷"
-};
+const FLAGS = { "RU": "🇷🇺", "UZ": "🇺🇿", "UA": "🇺🇦", "BY": "🇧🇾", "IN": "🇮🇳", "JP": "🇯🇵", "US": "🇺🇸", "DE": "🇩🇪", "GB": "🇬🇧", "TR": "🇹🇷", "KZ": "🇰🇿", "MM": "🇲🇲" };
 
 function getFlag(country) {
   return FLAGS[country.toUpperCase()] || "🌐";
@@ -45,7 +26,7 @@ function switchTab(category, btn) {
 
 async function load() {
   const q = encodeURIComponent(input.value.trim());
-  list.innerHTML = '<div class="loading">Загрузка каталога...</div>';
+  list.innerHTML = '<div class="loading-msg">Загрузка каталога...</div>';
   
   try {
     await fetch(PING_URL);
@@ -58,7 +39,7 @@ async function load() {
     else if (sortSelect.value === 'high') items.sort((a, b) => b.price_stars - a.price_stars);
     
     if (items.length === 0) {
-      list.innerHTML = '<div class="empty">Ничего не найдено</div>';
+      list.innerHTML = '<div class="empty-msg">Ничего не найдено</div>';
       return;
     }
 
@@ -68,7 +49,11 @@ async function load() {
       if (days >= 30 && days < 365) ageText = `${Math.floor(days / 30)} мес.`;
       else if (days >= 365) ageText = `${Math.floor(days / 365)} г.`;
 
-      let premHtml = i.is_premium ? `<span class="premium">⭐ Premium: ${Math.floor(i.premium_days)} дн.</span><br>` : '';
+      let spamBadge = i.spamblock 
+        ? `<span class="badge spam">Спамблок</span>` 
+        : `<span class="badge clean">Без спамблока</span>`;
+
+      let premHtml = i.is_premium ? `<span class="premium">⭐ Premium: ${Math.floor(i.premium_days)} дн.</span>` : '';
 
       return `
         <div class="card">
@@ -77,14 +62,15 @@ async function load() {
               <div class="flag">${getFlag(i.country)}</div>
               <div>
                 <div class="country-name">${i.country}</div>
-                <div class="phone-prefix">${i.phone_prefix}</div>
+                <div class="country-code">Код: ${i.country_code || i.phone_prefix || '+'}</div>
               </div>
             </div>
           </div>
           
           <div class="details">
-            ${premHtml}
+            ${spamBadge}
             <span>Отлега: <span class="highlight">${ageText}</span></span>
+            ${premHtml}
           </div>
           
           <div class="card-footer">
@@ -95,7 +81,7 @@ async function load() {
       `;
     }).join('');
   } catch (e) {
-    list.innerHTML = `<div class="error">Ошибка загрузки. Попробуйте позже.</div>`;
+    list.innerHTML = `<div class="error-msg">Ошибка загрузки. Попробуйте позже.</div>`;
   }
 }
 
