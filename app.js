@@ -33,7 +33,7 @@ const FLAGS = {
   "BO": "🇧🇴", "CL": "🇨🇱", "AR": "🇦🇷", "UY": "🇺🇾", "PY": "🇵🇾"
 };
 
-// НАЗВАНИЯ СТРАН
+// ПОЛНЫЙ СЛОВАРЬ НАЗВАНИЙ
 const COUNTRY_NAMES = {
   "RU": { ru: "Россия", en: "Russia" }, "UZ": { ru: "Узбекистан", en: "Uzbekistan" },
   "UA": { ru: "Украина", en: "Ukraine" }, "BY": { ru: "Беларусь", en: "Belarus" },
@@ -106,7 +106,9 @@ function getFlag(country) {
 }
 
 function getCountryName(country) {
-  const names = COUNTRY_NAMES[country.toUpperCase()];
+  // Приводим к верхнему регистру и убираем пробелы
+  const code = country.toUpperCase().trim();
+  const names = COUNTRY_NAMES[code];
   return names ? names[currentLang] : country;
 }
 
@@ -145,6 +147,13 @@ async function load() {
     const data = await r.json();
     
     let items = data.items;
+    
+    // Фильтры для вкладок
+    if (currentCategory === 'aged') {
+      items = items.filter(i => i.age_days >= 90);
+    } else if (currentCategory === 'premium') {
+      items = items.filter(i => i.is_premium && i.premium_days >= 1);
+    }
     
     if (sortSelect.value === 'low') items.sort((a, b) => a.price_stars - b.price_stars);
     else if (sortSelect.value === 'high') items.sort((a, b) => b.price_stars - a.price_stars);
