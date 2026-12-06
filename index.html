@@ -8,12 +8,11 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
     
     :root {
-      --card-bg: rgba(28, 31, 38, 0.6); /* Прозрачность 60% */
       --text-main: #ffffff;
       --text-muted: #8b92a5;
       --accent: #3b82f6;
       --success: #10b981;
-      --border: rgba(42, 46, 57, 0.5);
+      --border: rgba(255, 255, 255, 0.1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,6 +28,7 @@
       overflow-x: hidden;
     }
 
+    /* СЕВЕРНОЕ СИЯНИЕ */
     body::before {
       content: '';
       position: fixed;
@@ -140,16 +140,17 @@
     .search-sort { display: flex; gap: 8px; margin-bottom: 20px; position: relative; z-index: 10; }
     input, select { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: rgba(28, 31, 38, 0.7); color: var(--text-main); font-size: 14px; outline: none; appearance: none; }
 
-    /* ПРОЗРАЧНЫЕ КАРТОЧКИ */
+    /* СТЕКЛЯННЫЕ КАРТОЧКИ */
     .card { 
-      background: rgba(28, 31, 38, 0.5); 
+      background: rgba(255, 255, 255, 0.05); 
       border-radius: 16px; 
       padding: 16px; 
       margin-bottom: 12px; 
       border: 1px solid rgba(255, 255, 255, 0.1); 
-      backdrop-filter: blur(5px); 
+      backdrop-filter: blur(10px); 
       position: relative; 
       z-index: 10; 
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     }
     
     .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
@@ -166,7 +167,7 @@
     .details span.highlight { color: var(--accent); font-weight: 500; }
     .details span.premium { color: #eab308; font-weight: 500; }
 
-    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
     .price { font-size: 20px; font-weight: 700; color: var(--text-main); }
     .buy-btn { background: var(--success); color: white; border: none; padding: 10px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; }
 
@@ -223,6 +224,6 @@
   </div>
 
   <div id="list"></div>
-  <script src="app.js?v=80"></script>
+  <script src="app.js?v=90"></script>
 </body>
 </html>
