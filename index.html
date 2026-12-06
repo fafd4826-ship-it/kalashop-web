@@ -91,7 +91,31 @@
       100% { left: 100%; }
     }
 
-    h1 { font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 20px; position: relative; z-index: 10; }
+    h1 { font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 10px; position: relative; z-index: 10; }
+
+    .lang-switch {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 10;
+    }
+    .lang-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(28, 31, 38, 0.6);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--text-main);
+      color: #0a1128;
+      border-color: var(--text-main);
+    }
 
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; position: relative; z-index: 10; }
     .tabs::-webkit-scrollbar { display: none; }
@@ -125,7 +149,7 @@
 </head>
 <body>
   <div id="loader">
-    <div class="loader-text">Добро пожаловать в Kalashop</div>
+    <div class="loader-text" data-i18n="welcome">Добро пожаловать в Kalashop</div>
     <div class="loader-bar"></div>
   </div>
 
@@ -150,24 +174,29 @@
   </script>
 
   <h1>Kalashop</h1>
+
+  <div class="lang-switch">
+    <button class="lang-btn active" onclick="switchLang('ru', this)">RU</button>
+    <button class="lang-btn" onclick="switchLang('en', this)">EN</button>
+  </div>
   
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('all', this)">Все</button>
-    <button class="tab-btn" onclick="switchTab('new', this)">Новорег</button>
-    <button class="tab-btn" onclick="switchTab('aged', this)">С отлегой</button>
-    <button class="tab-btn" onclick="switchTab('premium', this)">Premium</button>
+    <button class="tab-btn active" onclick="switchTab('all', this)" data-i18n="all">Все</button>
+    <button class="tab-btn" onclick="switchTab('new', this)" data-i18n="new">Новорег</button>
+    <button class="tab-btn" onclick="switchTab('aged', this)" data-i18n="aged">С отлегой</button>
+    <button class="tab-btn" onclick="switchTab('premium', this)" data-i18n="premium">Premium</button>
   </div>
 
   <div class="search-sort">
-    <input id="search" placeholder="Поиск (US, Россия, +7)">
+    <input id="search" placeholder="Поиск (US, Россия, +7)" data-i18n-placeholder="search">
     <select id="sort" onchange="load()">
-      <option value="default">По умолч.</option>
-      <option value="low">Дешевле</option>
-      <option value="high">Дороже</option>
+      <option value="default" data-i18n="sort_default">По умолч.</option>
+      <option value="low" data-i18n="sort_low">Дешевле</option>
+      <option value="high" data-i18n="sort_high">Дороже</option>
     </select>
   </div>
 
   <div id="list"></div>
-  <script src="app.js?v=60"></script>
+  <script src="app.js?v=70"></script>
 </body>
 </html>
