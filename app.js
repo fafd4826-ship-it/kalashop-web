@@ -165,6 +165,8 @@ async function load() {
         : `<span class="badge clean">${LANG_TEXTS[currentLang].clean}</span>`;
 
       let premHtml = i.is_premium ? `<span class="premium">⭐ Premium: ${Math.floor(i.premium_days)} дн.</span>` : '';
+      
+      let displayCode = i.country_code && i.country_code !== "+" ? i.country_code : "Код скрыт";
 
       return `
         <div class="card">
@@ -173,7 +175,7 @@ async function load() {
               <div class="flag">${getFlag(i.country)}</div>
               <div>
                 <div class="country-name">${getCountryName(i.country)}</div>
-                <div class="country-code">Код: ${i.country_code || i.phone_prefix || '+'}</div>
+                <div class="country-code">Код: ${displayCode}</div>
               </div>
             </div>
           </div>
