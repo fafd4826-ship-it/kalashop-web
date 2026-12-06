@@ -8,7 +8,7 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
     
     :root {
-      --card-bg: rgba(28, 31, 38, 0.85); /* Полупрозрачный фон для карточек */
+      --card-bg: rgba(28, 31, 38, 0.85);
       --text-main: #ffffff;
       --text-muted: #8b92a5;
       --accent: #3b82f6;
@@ -24,193 +24,129 @@
       padding: 16px;
       padding-bottom: 40px;
       min-height: 100vh;
-      /* Фон: Ночное небо с градиентом */
-      background: linear-gradient(180deg, #0a1128 0%, #1c2541 100%);
+      background: linear-gradient(135deg, #0a1128 0%, #0f2027 50%, #203a43 100%);
+      background-attachment: fixed;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Анимация снега */
-    .snowflake {
+    .snow-dot {
       position: fixed;
       top: -10px;
-      color: white;
-      font-size: 1.2em;
-      opacity: 0.7;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
       pointer-events: none;
       animation: fall linear infinite;
+      box-shadow: 0 0 4px rgba(255,255,255,0.5);
     }
 
     @keyframes fall {
       to { transform: translateY(100vh); }
     }
 
-    h1 { 
-      font-size: 24px; 
-      font-weight: 700; 
-      text-align: center; 
-      margin-bottom: 20px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-      position: relative;
-      z-index: 10;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      position: relative;
-      z-index: 10;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    
-    .tab-btn { 
-      padding: 8px 16px; 
-      border-radius: 20px; 
-      border: 1px solid var(--border); 
-      background: rgba(28, 31, 38, 0.6); 
-      backdrop-filter: blur(5px);
-      color: var(--text-muted); 
-      font-size: 14px; 
-      font-weight: 500;
-      cursor: pointer; 
-      white-space: nowrap; 
-      transition: all 0.2s;
-    }
-    .tab-btn.active { 
-      background: var(--text-main); 
-      color: #0a1128; 
-      border-color: var(--text-main);
-    }
-
-    .search-sort {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 20px;
-      position: relative;
-      z-index: 10;
-    }
-
-    input, select { 
-      width: 100%; 
-      padding: 12px 16px; 
-      border-radius: 12px; 
-      border: 1px solid var(--border); 
-      background: rgba(28, 31, 38, 0.7); 
-      backdrop-filter: blur(5px);
-      color: var(--text-main); 
-      font-size: 14px; 
-      outline: none;
-      font-family: 'Inter', sans-serif;
-      appearance: none;
-    }
-    input:focus, select:focus { border-color: var(--accent); }
-
-    .card { 
-      background: var(--card-bg); 
-      border-radius: 16px; 
-      padding: 16px; 
-      margin-bottom: 12px; 
-      border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-      position: relative;
-      z-index: 10;
-      transition: transform 0.1s;
-    }
-    .card:active { transform: scale(0.98); }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 12px;
-    }
-
-    .country-info {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    
-    .flag { font-size: 28px; line-height: 1; }
-    
-    .country-name { 
-      font-size: 16px; 
-      font-weight: 600; 
-      text-transform: uppercase;
-    }
-    .phone-prefix { 
-      font-size: 13px; 
-      color: var(--text-muted); 
-    }
-
-    .details {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      line-height: 1.5;
+    #loader {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: #0a1128;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
     }
+    .loader-text {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #ff7e5f, #feb47b, #86a8e7, #91eae4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% 300%;
+      animation: gradient-anim 3s ease infinite;
+    }
+    @keyframes gradient-anim {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .loader-bar {
+      width: 50%;
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .loader-bar::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; height: 100%; width: 30%;
+      background: var(--accent);
+      border-radius: 4px;
+      animation: loading 1.5s infinite linear;
+    }
+    @keyframes loading {
+      0% { left: -30%; }
+      100% { left: 100%; }
+    }
+
+    h1 { font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 20px; position: relative; z-index: 10; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; position: relative; z-index: 10; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border); background: rgba(28, 31, 38, 0.6); color: var(--text-muted); font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { background: var(--text-main); color: #0a1128; border-color: var(--text-main); }
+
+    .search-sort { display: flex; gap: 8px; margin-bottom: 20px; position: relative; z-index: 10; }
+    input, select { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: rgba(28, 31, 38, 0.7); color: var(--text-main); font-size: 14px; outline: none; appearance: none; }
+
+    .card { background: var(--card-bg); border-radius: 16px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); backdrop-filter: blur(10px); position: relative; z-index: 10; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .country-info { display: flex; align-items: center; gap: 12px; }
+    .flag { font-size: 28px; }
+    .country-name { font-size: 16px; font-weight: 600; text-transform: uppercase; }
+    .country-code { font-size: 12px; color: var(--text-muted); background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+    
+    .badge { padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+    .badge.spam { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.5); }
+    .badge.clean { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.5); }
+
+    .details { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .details span.highlight { color: var(--accent); font-weight: 500; }
     .details span.premium { color: #eab308; font-weight: 500; }
 
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
+    .price { font-size: 20px; font-weight: 700; color: var(--text-main); }
+    .buy-btn { background: var(--success); color: white; border: none; padding: 10px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; }
 
-    .price {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-    .price span { font-size: 14px; color: var(--text-muted); font-weight: 500; }
-
-    .buy-btn { 
-      background: var(--success); 
-      color: white; 
-      border: none; 
-      padding: 10px 24px; 
-      border-radius: 10px; 
-      font-weight: 600; 
-      font-size: 14px; 
-      cursor: pointer; 
-      transition: background 0.2s;
-    }
-    .buy-btn:hover { background: #059669; }
-    .buy-btn:active { transform: scale(0.95); }
-
-    .loading, .error, .empty {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--text-muted);
-      font-size: 14px;
-      position: relative;
-      z-index: 10;
-    }
+    .loading-msg, .error-msg, .empty-msg { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 14px; position: relative; z-index: 10; }
   </style>
 </head>
 <body>
-  <!-- Скрипт для генерации снега -->
+  <div id="loader">
+    <div class="loader-text">Добро пожаловать в Kalashop</div>
+    <div class="loader-bar"></div>
+  </div>
+
   <script>
-    for (let i = 0; i < 50; i++) {
-      let snow = document.createElement('div');
-      snow.className = 'snowflake';
-      snow.innerHTML = '❄';
-      snow.style.left = Math.random() * 100 + 'vw';
-      snow.style.animationDuration = Math.random() * 3 + 2 + 's';
-      snow.style.opacity = Math.random() * 0.5 + 0.3;
-      snow.style.fontSize = Math.random() * 10 + 10 + 'px';
-      document.body.appendChild(snow);
+    for (let i = 0; i < 80; i++) {
+      let dot = document.createElement('div');
+      dot.className = 'snow-dot';
+      let size = Math.random() * 3 + 1;
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+      dot.style.left = Math.random() * 100 + 'vw';
+      dot.style.animationDuration = Math.random() * 4 + 3 + 's';
+      dot.style.opacity = Math.random() * 0.7 + 0.3;
+      dot.style.animationDelay = Math.random() * 5 + 's';
+      document.body.appendChild(dot);
     }
+
+    setTimeout(() => {
+      document.getElementById('loader').style.opacity = '0';
+      setTimeout(() => document.getElementById('loader').remove(), 500);
+    }, 1500);
   </script>
 
   <h1>Kalashop</h1>
@@ -232,7 +168,6 @@
   </div>
 
   <div id="list"></div>
-  
-  <script src="app.js?v=30"></script>
+  <script src="app.js?v=60"></script>
 </body>
 </html>
