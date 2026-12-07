@@ -9,10 +9,10 @@
     
     :root {
       --text-main: #ffffff;
-      --text-muted: #b0b8c4; /* Чуть светлее для читаемости на стекле */
+      --text-muted: #b0b8c4;
       --accent: #3b82f6;
       --success: #10b981;
-      --border: rgba(255, 255, 255, 0.2); /* Светлая стеклянная рамка */
+      --border: rgba(255, 255, 255, 0.15);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,185 +26,124 @@
       background: #0a1128;
       position: relative;
       overflow-x: hidden;
+      /* Отключаем лишние перерисовки при скролле */
+      -webkit-overflow-scrolling: touch; 
     }
 
-    /* ФОН: ЯРКОЕ СЕВЕРНОЕ СИЯНИЕ (чтобы стекло размывало цвета) */
+    /* ФОН: Северное сияние (оптимизировано) */
     body::before {
       content: '';
       position: fixed;
       top: -50%; left: -50%; width: 200%; height: 200%;
-      background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.3), transparent 50%),
-                  radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.25), transparent 40%),
-                  radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.2), transparent 50%);
-      animation: aurora 12s ease-in-out infinite alternate;
+      background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.15), transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.1), transparent 40%);
+      animation: aurora 15s ease-in-out infinite alternate;
       z-index: 0;
-      filter: blur(40px); /* Размываем фон, чтобы стекло было видно */
+      will-change: transform;
     }
 
     @keyframes aurora {
       0% { transform: rotate(0deg) scale(1); }
-      100% { transform: rotate(15deg) scale(1.1); }
+      100% { transform: rotate(10deg) scale(1.05); }
     }
 
+    /* Снежинки (уменьшено количество и убрана тень) */
     .snow-dot {
       position: fixed;
       top: -10px;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.6);
       border-radius: 50%;
       pointer-events: none;
       animation: fall linear infinite;
-      box-shadow: 0 0 4px rgba(255,255,255,0.5);
       z-index: 1;
+      will-change: transform;
     }
 
     @keyframes fall {
       to { transform: translateY(100vh); }
     }
 
-    #loader {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: #0a1128;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-      transition: opacity 0.5s ease;
-    }
-    .loader-text {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 20px;
-      background: linear-gradient(90deg, #ff7e5f, #feb47b, #86a8e7, #91eae4);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-size: 300% 300%;
-      animation: gradient-anim 3s ease infinite;
-    }
-    @keyframes gradient-anim {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    .loader-bar {
-      width: 50%;
-      height: 4px;
-      background: rgba(255,255,255,0.1);
-      border-radius: 4px;
-      overflow: hidden;
-      position: relative;
-    }
-    .loader-bar::after {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; height: 100%; width: 30%;
-      background: var(--accent);
-      border-radius: 4px;
-      animation: loading 1.5s infinite linear;
-    }
-    @keyframes loading {
-      0% { left: -30%; }
-      100% { left: 100%; }
-    }
+    h1 { font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 10px; position: relative; z-index: 10; }
 
-    h1 { font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 10px; position: relative; z-index: 10; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+    .lang-switch { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; position: relative; z-index: 10; }
+    .lang-btn { padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border); background: rgba(28, 31, 38, 0.6); color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .lang-btn.active { background: var(--text-main); color: #0a1128; border-color: var(--text-main); }
 
-    .lang-switch {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      position: relative;
-      z-index: 10;
-    }
-    .lang-btn {
-      padding: 6px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-    }
-    .lang-btn.active {
-      background: var(--text-main);
-      color: #0a1128;
-      border-color: var(--text-main);
-    }
-
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; position: relative; z-index: 10; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; position: relative; z-index: 10; -webkit-overflow-scrolling: touch; }
     .tabs::-webkit-scrollbar { display: none; }
-    .tab-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.1); color: var(--text-muted); font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+    .tab-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border); background: rgba(28, 31, 38, 0.6); color: var(--text-muted); font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
     .tab-btn.active { background: var(--text-main); color: #0a1128; border-color: var(--text-main); }
 
     .search-sort { display: flex; gap: 8px; margin-bottom: 20px; position: relative; z-index: 10; }
-    input, select { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.1); color: var(--text-main); font-size: 14px; outline: none; appearance: none; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
-    input::placeholder { color: var(--text-muted); }
+    input, select { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: rgba(28, 31, 38, 0.8); color: var(--text-main); font-size: 14px; outline: none; appearance: none; }
 
-    /* ИДЕАЛЬНЫЕ СТЕКЛЯННЫЕ КАРТОЧКИ (Glassmorphism) */
+    /* КАРТОЧКИ (Без тяжелого backdrop-filter) */
     .card { 
-      background: rgba(255, 255, 255, 0.05); /* Очень прозрачный белый */
-      border-radius: 20px; 
-      padding: 20px; 
-      margin-bottom: 16px; 
-      border: 1px solid rgba(255, 255, 255, 0.15); /* Светлая грань стекла */
-      backdrop-filter: blur(16px); /* Сильное размытие фона */
-      -webkit-backdrop-filter: blur(16px); /* Обязательно для iOS */
+      background: rgba(28, 31, 38, 0.9); /* Почти непрозрачный фон для скорости */
+      border-radius: 16px; 
+      padding: 16px; 
+      margin-bottom: 12px; 
+      border: 1px solid rgba(255, 255, 255, 0.1); 
       position: relative; 
       z-index: 10; 
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); /* Глубокая тень */
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      /* Ускоряем рендеринг */
+      transform: translateZ(0);
     }
     
     .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
     .country-info { display: flex; align-items: center; gap: 12px; }
     .flag { font-size: 28px; }
-    .country-name { font-size: 16px; font-weight: 600; text-transform: uppercase; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
-    .country-code { font-size: 12px; color: var(--text-muted); background: rgba(255,255,255,0.15); padding: 2px 8px; border-radius: 6px; display: inline-block; margin-top: 4px; border: 1px solid rgba(255,255,255,0.1); }
+    .country-name { font-size: 16px; font-weight: 600; text-transform: uppercase; }
+    .country-code { font-size: 12px; color: var(--text-muted); background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 4px; }
     
-    .badge { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
-    .badge.spam { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4); }
-    .badge.clean { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge { padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+    .badge.spam { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.5); }
+    .badge.clean { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.5); }
 
     .details { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .details span.highlight { color: var(--accent); font-weight: 600; }
-    .details span.premium { color: #eab308; font-weight: 600; }
+    .details span.highlight { color: var(--accent); font-weight: 500; }
+    .details span.premium { color: #eab308; font-weight: 500; }
 
-    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); }
-    .price { font-size: 20px; font-weight: 700; color: var(--text-main); text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
-    .buy-btn { background: var(--success); color: white; border: none; padding: 10px 24px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); transition: transform 0.1s; }
-    .buy-btn:active { transform: scale(0.95); }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .price { font-size: 20px; font-weight: 700; color: var(--text-main); }
+    .buy-btn { background: var(--success); color: white; border: none; padding: 10px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; }
+    
+    /* Кнопка "Показать еще" */
+    .load-more-btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      margin-bottom: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      z-index: 10;
+    }
 
     .loading-msg, .error-msg, .empty-msg { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 14px; position: relative; z-index: 10; }
   </style>
 </head>
 <body>
-  <div id="loader">
-    <div class="loader-text">Добро пожаловать в Kalashop</div>
-    <div class="loader-bar"></div>
-  </div>
-
   <script>
-    for (let i = 0; i < 60; i++) {
+    // Снежинки (30 штук вместо 80 для плавности)
+    for (let i = 0; i < 30; i++) {
       let dot = document.createElement('div');
       dot.className = 'snow-dot';
-      let size = Math.random() * 3 + 1;
+      let size = Math.random() * 2 + 1; // Мелкие точки
       dot.style.width = size + 'px';
       dot.style.height = size + 'px';
       dot.style.left = Math.random() * 100 + 'vw';
       dot.style.animationDuration = Math.random() * 4 + 3 + 's';
-      dot.style.opacity = Math.random() * 0.6 + 0.2;
+      dot.style.opacity = Math.random() * 0.5 + 0.2;
       dot.style.animationDelay = Math.random() * 5 + 's';
       document.body.appendChild(dot);
     }
-
-    setTimeout(() => {
-      document.getElementById('loader').style.opacity = '0';
-      setTimeout(() => document.getElementById('loader').remove(), 500);
-    }, 1500);
   </script>
 
   <h1>Kalashop</h1>
@@ -231,6 +170,6 @@
   </div>
 
   <div id="list"></div>
-  <script src="app.js?v=101"></script>
+  <script src="app.js?v=110"></script>
 </body>
 </html>
