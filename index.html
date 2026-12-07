@@ -26,11 +26,9 @@
       background: #0a1128;
       position: relative;
       overflow-x: hidden;
-      /* Отключаем лишние перерисовки при скролле */
       -webkit-overflow-scrolling: touch; 
     }
 
-    /* ФОН: Северное сияние (оптимизировано) */
     body::before {
       content: '';
       position: fixed;
@@ -47,7 +45,6 @@
       100% { transform: rotate(10deg) scale(1.05); }
     }
 
-    /* Снежинки (уменьшено количество и убрана тень) */
     .snow-dot {
       position: fixed;
       top: -10px;
@@ -63,11 +60,7 @@
       to { transform: translateY(100vh); }
     }
 
-    h1 { font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 10px; position: relative; z-index: 10; }
-
-    .lang-switch { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; position: relative; z-index: 10; }
-    .lang-btn { padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border); background: rgba(28, 31, 38, 0.6); color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; }
-    .lang-btn.active { background: var(--text-main); color: #0a1128; border-color: var(--text-main); }
+    h1 { font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 20px; position: relative; z-index: 10; }
 
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; position: relative; z-index: 10; -webkit-overflow-scrolling: touch; }
     .tabs::-webkit-scrollbar { display: none; }
@@ -77,9 +70,8 @@
     .search-sort { display: flex; gap: 8px; margin-bottom: 20px; position: relative; z-index: 10; }
     input, select { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: rgba(28, 31, 38, 0.8); color: var(--text-main); font-size: 14px; outline: none; appearance: none; }
 
-    /* КАРТОЧКИ (Без тяжелого backdrop-filter) */
     .card { 
-      background: rgba(28, 31, 38, 0.9); /* Почти непрозрачный фон для скорости */
+      background: rgba(28, 31, 38, 0.9);
       border-radius: 16px; 
       padding: 16px; 
       margin-bottom: 12px; 
@@ -87,7 +79,6 @@
       position: relative; 
       z-index: 10; 
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-      /* Ускоряем рендеринг */
       transform: translateZ(0);
     }
     
@@ -109,7 +100,6 @@
     .price { font-size: 20px; font-weight: 700; color: var(--text-main); }
     .buy-btn { background: var(--success); color: white; border: none; padding: 10px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; }
     
-    /* Кнопка "Показать еще" */
     .load-more-btn {
       width: 100%;
       padding: 14px;
@@ -131,11 +121,10 @@
 </head>
 <body>
   <script>
-    // Снежинки (30 штук вместо 80 для плавности)
     for (let i = 0; i < 30; i++) {
       let dot = document.createElement('div');
       dot.className = 'snow-dot';
-      let size = Math.random() * 2 + 1; // Мелкие точки
+      let size = Math.random() * 2 + 1;
       dot.style.width = size + 'px';
       dot.style.height = size + 'px';
       dot.style.left = Math.random() * 100 + 'vw';
@@ -147,11 +136,6 @@
   </script>
 
   <h1>Kalashop</h1>
-
-  <div class="lang-switch">
-    <button class="lang-btn active" onclick="switchLang('ru', this)">RU</button>
-    <button class="lang-btn" onclick="switchLang('en', this)">EN</button>
-  </div>
   
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('all', this)">Все</button>
@@ -170,6 +154,6 @@
   </div>
 
   <div id="list"></div>
-  <script src="app.js?v=110"></script>
+  <script src="app.js?v=120"></script>
 </body>
 </html>
