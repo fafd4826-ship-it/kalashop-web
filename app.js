@@ -6,9 +6,7 @@ const list = document.getElementById('list');
 const input = document.getElementById('search');
 const sortSelect = document.getElementById('sort');
 let currentCategory = 'all';
-let currentLang = 'ru';
 
-// Переменные для пагинации (чтобы не рендерить 1000 карточек разом)
 let allItems = [];
 let renderCount = 30;
 const ITEMS_PER_PAGE = 30;
@@ -17,36 +15,16 @@ const API_URL = "https://kalashop-server.onrender.com/api/catalog";
 const BUY_URL = "https://kalashop-server.onrender.com/api/buy";
 const PING_URL = "https://kalashop-server.onrender.com/api/ping";
 
-// СЛОВАРИ (Флаги и Названия оставляем как были)
 const FLAGS = {"RU":"🇷🇺","UZ":"🇺🇿","UA":"🇺🇦","BY":"🇧🇾","IN":"🇮🇳","JP":"🇯🇵","US":"🇺🇸","DE":"🇩🇪","GB":"🇬🇧","TR":"🇹🇷","KZ":"🇰🇿","BR":"🇧🇷","FR":"🇫🇷","IT":"🇮🇹","ES":"🇪🇸","CA":"🇨🇦","AU":"🇦🇺","NL":"🇳🇱","PL":"🇵🇱","SE":"🇸🇪","NO":"🇳🇴","FI":"🇫🇮","DK":"🇩🇰","CH":"🇨🇭","AT":"🇦🇹","BE":"🇧🇪","IE":"🇮🇪","PT":"🇵🇹","GR":"🇬🇷","CZ":"🇨🇿","RO":"🇷🇴","HU":"🇭🇺","BG":"🇧🇬","HR":"🇭🇷","RS":"🇷🇸","SK":"🇸🇰","SI":"🇸🇮","LT":"🇱🇹","LV":"🇱🇻","EE":"🇪🇪","MD":"🇲🇩","GE":"🇬🇪","AM":"🇦🇲","AZ":"🇦🇿","KG":"🇰🇬","TJ":"🇹🇯","TM":"🇹🇲","MN":"🇲🇳","CN":"🇨🇳","KR":"🇰🇷","TH":"🇹🇭","VN":"🇻🇳","MY":"🇲🇾","ID":"🇮🇩","PH":"🇵🇭","SG":"🇸🇬","BD":"🇧🇩","PK":"🇵🇰","LK":"🇱🇰","NP":"🇳🇵","AF":"🇦🇫","IR":"🇮🇷","IQ":"🇮🇶","SA":"🇸🇦","AE":"🇦🇪","QA":"🇶🇦","KW":"🇰🇼","BH":"🇧🇭","OM":"🇴🇲","JO":"🇯🇴","IL":"🇮🇱","LB":"🇱🇧","SY":"🇸🇾","YE":"🇾🇪","EG":"🇪🇬","LY":"🇱🇾","TN":"🇹🇳","DZ":"🇩🇿","MA":"🇲🇦","SD":"🇸🇩","ET":"🇪🇹","KE":"🇰🇪","TZ":"🇹🇿","UG":"🇺🇬","NG":"🇳🇬","GH":"🇬🇭","CI":"🇨🇮","SN":"🇸🇳","CM":"🇨🇲","ZA":"🇿🇦","ZW":"🇿🇼","MZ":"🇲🇿","AO":"🇦🇴","ZM":"🇿🇲","MW":"🇲🇼","MG":"🇲🇬","MX":"🇲🇽","GT":"🇬🇹","HN":"🇭🇳","SV":"🇸🇻","NI":"🇳🇮","CR":"🇨🇷","PA":"🇵🇦","CU":"🇨🇺","DO":"🇩🇴","HT":"🇭🇹","JM":"🇯🇲","TT":"🇹🇹","CO":"🇨🇴","VE":"🇻🇪","EC":"🇪🇨","PE":"🇵🇪","BO":"🇧🇴","CL":"🇨🇱","AR":"🇦🇷","UY":"🇺🇾","PY":"🇵🇾"};
-const NAMES = {"RU":{"ru":"Россия","en":"Russia"},"UZ":{"ru":"Узбекистан","en":"Uzbekistan"},"UA":{"ru":"Украина","en":"Ukraine"},"BY":{"ru":"Беларусь","en":"Belarus"},"IN":{"ru":"Индия","en":"India"},"JP":{"ru":"Япония","en":"Japan"},"US":{"ru":"США","en":"USA"},"DE":{"ru":"Германия","en":"Germany"},"GB":{"ru":"Великобритания","en":"UK"},"TR":{"ru":"Турция","en":"Turkey"},"KZ":{"ru":"Казахстан","en":"Kazakhstan"},"BR":{"ru":"Бразилия","en":"Brazil"},"FR":{"ru":"Франция","en":"France"},"IT":{"ru":"Италия","en":"Italy"},"ES":{"ru":"Испания","en":"Spain"},"CA":{"ru":"Канада","en":"Canada"},"AU":{"ru":"Австралия","en":"Australia"},"NL":{"ru":"Нидерланды","en":"Netherlands"},"PL":{"ru":"Польша","en":"Poland"},"SE":{"ru":"Швеция","en":"Sweden"},"NO":{"ru":"Норвегия","en":"Norway"},"FI":{"ru":"Финляндия","en":"Finland"},"DK":{"ru":"Дания","en":"Denmark"},"CH":{"ru":"Швейцария","en":"Switzerland"},"AT":{"ru":"Австрия","en":"Austria"},"BE":{"ru":"Бельгия","en":"Belgium"},"IE":{"ru":"Ирландия","en":"Ireland"},"PT":{"ru":"Португалия","en":"Portugal"},"GR":{"ru":"Греция","en":"Greece"},"CZ":{"ru":"Чехия","en":"Czechia"},"RO":{"ru":"Румыния","en":"Romania"},"HU":{"ru":"Венгрия","en":"Hungary"},"BG":{"ru":"Болгария","en":"Bulgaria"},"HR":{"ru":"Хорватия","en":"Croatia"},"RS":{"ru":"Сербия","en":"Serbia"},"SK":{"ru":"Словакия","en":"Slovakia"},"SI":{"ru":"Словения","en":"Slovenia"},"LT":{"ru":"Литва","en":"Lithuania"},"LV":{"ru":"Латвия","en":"Latvia"},"EE":{"ru":"Эстония","en":"Estonia"},"MD":{"ru":"Молдова","en":"Moldova"},"GE":{"ru":"Грузия","en":"Georgia"},"AM":{"ru":"Армения","en":"Armenia"},"AZ":{"ru":"Азербайджан","en":"Azerbaijan"},"KG":{"ru":"Кыргызстан","en":"Kyrgyzstan"},"TJ":{"ru":"Таджикистан","en":"Tajikistan"},"TM":{"ru":"Туркменистан","en":"Turkmenistan"},"MN":{"ru":"Монголия","en":"Mongolia"},"CN":{"ru":"Китай","en":"China"},"KR":{"ru":"Южная Корея","en":"South Korea"},"TH":{"ru":"Таиланд","en":"Thailand"},"VN":{"ru":"Вьетнам","en":"Vietnam"},"MY":{"ru":"Малайзия","en":"Malaysia"},"ID":{"ru":"Индонезия","en":"Indonesia"},"PH":{"ru":"Филиппины","en":"Philippines"},"SG":{"ru":"Сингапур","en":"Singapore"},"BD":{"ru":"Бангладеш","en":"Bangladesh"},"PK":{"ru":"Пакистан","en":"Pakistan"},"LK":{"ru":"Шри-Ланка","en":"Sri Lanka"},"NP":{"ru":"Непал","en":"Nepal"},"AF":{"ru":"Афганистан","en":"Afghanistan"},"IR":{"ru":"Иран","en":"Iran"},"IQ":{"ru":"Ирак","en":"Iraq"},"SA":{"ru":"Саудовская Аравия","en":"Saudi Arabia"},"AE":{"ru":"ОАЭ","en":"UAE"},"QA":{"ru":"Катар","en":"Qatar"},"KW":{"ru":"Кувейт","en":"Kuwait"},"BH":{"ru":"Бахрейн","en":"Bahrain"},"OM":{"ru":"Оман","en":"Oman"},"JO":{"ru":"Иордания","en":"Jordan"},"IL":{"ru":"Израиль","en":"Israel"},"LB":{"ru":"Ливан","en":"Lebanon"},"SY":{"ru":"Сирия","en":"Syria"},"YE":{"ru":"Йемен","en":"Yemen"},"EG":{"ru":"Египет","en":"Egypt"},"LY":{"ru":"Ливия","en":"Libya"},"TN":{"ru":"Тунис","en":"Tunisia"},"DZ":{"ru":"Алжир","en":"Algeria"},"MA":{"ru":"Марокко","en":"Morocco"},"SD":{"ru":"Судан","en":"Sudan"},"ET":{"ru":"Эфиопия","en":"Ethiopia"},"KE":{"ru":"Кения","en":"Kenya"},"TZ":{"ru":"Танзания","en":"Tanzania"},"UG":{"ru":"Уганда","en":"Uganda"},"NG":{"ru":"Нигерия","en":"Nigeria"},"GH":{"ru":"Гана","en":"Ghana"},"CI":{"ru":"Кот-д'Ивуар","en":"Ivory Coast"},"SN":{"ru":"Сенегал","en":"Senegal"},"CM":{"ru":"Камерун","en":"Cameroon"},"ZA":{"ru":"ЮАР","en":"South Africa"},"ZW":{"ru":"Зимбабве","en":"Zimbabwe"},"MZ":{"ru":"Мозамбик","en":"Mozambique"},"AO":{"ru":"Ангола","en":"Angola"},"ZM":{"ru":"Замбия","en":"Zambia"},"MW":{"ru":"Малави","en":"Malawi"},"MG":{"ru":"Мадагаскар","en":"Madagascar"},"MX":{"ru":"Мексика","en":"Mexico"},"GT":{"ru":"Гватемала","en":"Guatemala"},"HN":{"ru":"Гондурас","en":"Honduras"},"SV":{"ru":"Сальвадор","en":"El Salvador"},"NI":{"ru":"Никарагуа","en":"Nicaragua"},"CR":{"ru":"Коста-Рика","en":"Costa Rica"},"PA":{"ru":"Панама","en":"Panama"},"CU":{"ru":"Куба","en":"Cuba"},"DO":{"ru":"Доминикана","en":"Dominican Republic"},"HT":{"ru":"Гаити","en":"Haiti"},"JM":{"ru":"Ямайка","en":"Jamaica"},"TT":{"ru":"Тринидад и Тобаго","en":"Trinidad and Tobago"},"CO":{"ru":"Колумбия","en":"Colombia"},"VE":{"ru":"Венесуэла","en":"Venezuela"},"EC":{"ru":"Эквадор","en":"Ecuador"},"PE":{"ru":"Перу","en":"Peru"},"BO":{"ru":"Боливия","en":"Bolivia"},"CL":{"ru":"Чили","en":"Chile"},"AR":{"ru":"Аргентина","en":"Argentina"},"UY":{"ru":"Уругвай","en":"Uruguay"},"PY":{"ru":"Парагвай","en":"Paraguay"}};
-const TEXTS = { ru: { all: "Все", new: "Новорег", aged: "С отлегой", premium: "Premium", search: "Поиск (US, Россия, +7)", sort_default: "По умолч.", sort_low: "Дешевле", sort_high: "Дороже", buy: "Купить", spam: "Спамблок", clean: "Без спамблока", age: "Отлега", load_more: "Показать еще" }, en: { all: "All", new: "New", aged: "Aged", premium: "Premium", search: "Search (US, Russia, +7)", sort_default: "Default", sort_low: "Cheapest", sort_high: "Expensive", buy: "Buy", spam: "Spamblock", clean: "No spamblock", age: "Age", load_more: "Load more" } };
+const NAMES = {"RU":"Россия","UZ":"Узбекистан","UA":"Украина","BY":"Беларусь","IN":"Индия","JP":"Япония","US":"США","DE":"Германия","GB":"Великобритания","TR":"Турция","KZ":"Казахстан","BR":"Бразилия","FR":"Франция","IT":"Италия","ES":"Испания","CA":"Канада","AU":"Австралия","NL":"Нидерланды","PL":"Польша","SE":"Швеция","NO":"Норвегия","FI":"Финляндия","DK":"Дания","CH":"Швейцария","AT":"Австрия","BE":"Бельгия","IE":"Ирландия","PT":"Португалия","GR":"Греция","CZ":"Чехия","RO":"Румыния","HU":"Венгрия","BG":"Болгария","HR":"Хорватия","RS":"Сербия","SK":"Словакия","SI":"Словения","LT":"Литва","LV":"Латвия","EE":"Эстония","MD":"Молдова","GE":"Грузия","AM":"Армения","AZ":"Азербайджан","KG":"Кыргызстан","TJ":"Таджикистан","TM":"Туркменистан","MN":"Монголия","CN":"Китай","KR":"Южная Корея","TH":"Таиланд","VN":"Вьетнам","MY":"Малайзия","ID":"Индонезия","PH":"Филиппины","SG":"Сингапур","BD":"Бангладеш","PK":"Пакистан","LK":"Шри-Ланка","NP":"Непал","AF":"Афганистан","IR":"Иран","IQ":"Ирак","SA":"Саудовская Аравия","AE":"ОАЭ","QA":"Катар","KW":"Кувейт","BH":"Бахрейн","OM":"Оман","JO":"Иордания","IL":"Израиль","LB":"Ливан","SY":"Сирия","YE":"Йемен","EG":"Египет","LY":"Ливия","TN":"Тунис","DZ":"Алжир","MA":"Марокко","SD":"Судан","ET":"Эфиопия","KE":"Кения","TZ":"Танзания","UG":"Уганда","NG":"Нигерия","GH":"Гана","CI":"Кот-д'Ивуар","SN":"Сенегал","CM":"Камерун","ZA":"ЮАР","ZW":"Зимбабве","MZ":"Мозамбик","AO":"Ангола","ZM":"Замбия","MW":"Малави","MG":"Мадагаскар","MX":"Мексика","GT":"Гватемала","HN":"Гондурас","SV":"Сальвадор","NI":"Никарагуа","CR":"Коста-Рика","PA":"Панама","CU":"Куба","DO":"Доминикана","HT":"Гаити","JM":"Ямайка","TT":"Тринидад и Тобаго","CO":"Колумбия","VE":"Венесуэла","EC":"Эквадор","PE":"Перу","BO":"Боливия","CL":"Чили","AR":"Аргентина","UY":"Уругвай","PY":"Парагвай"};
 
 function getFlag(c) { return FLAGS[c.toUpperCase()] || "🌐"; }
-function getName(c) { const n = NAMES[c.toUpperCase()]; return n ? n[currentLang] : c; }
+function getName(c) { return NAMES[c.toUpperCase()] || c; }
 
-// ДЕБАУНС ДЛЯ ПОИСКА (чтобы не лагало при вводе)
 let debounceTimer;
 function debouncedLoad() {
   clearTimeout(debounceTimer);
-  debounceTimer = setTimeout(() => {
-    load();
-  }, 500); // Ждем 500мс после последнего нажатия клавиши
-}
-
-function switchLang(lang, btn) {
-  currentLang = lang;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (TEXTS[lang][key]) el.textContent = TEXTS[lang][key];
-  });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    const key = el.getAttribute('data-i18n-placeholder');
-    if (TEXTS[lang][key]) el.placeholder = TEXTS[lang][key];
-  });
-  load();
+  debounceTimer = setTimeout(() => { load(); }, 500);
 }
 
 function switchTab(category, btn) {
@@ -59,7 +37,7 @@ function switchTab(category, btn) {
 async function load() {
   const q = encodeURIComponent(input.value.trim());
   list.innerHTML = '<div class="loading-msg">Загрузка...</div>';
-  renderCount = ITEMS_PER_PAGE; // Сбрасываем пагинацию при новом поиске
+  renderCount = ITEMS_PER_PAGE;
   
   try {
     await fetch(PING_URL, { signal: AbortSignal.timeout(5000) }).catch(() => {});
@@ -68,8 +46,14 @@ async function load() {
     
     allItems = data.items;
     
-    if (currentCategory === 'aged') allItems = allItems.filter(i => i.age_days >= 90);
-    else if (currentCategory === 'premium') allItems = allItems.filter(i => i.is_premium && i.premium_days >= 1);
+    // ЖЕСТКАЯ СОРТИРОВКА (Дополнительная страховка на фронтенде)
+    if (currentCategory === 'new') {
+      allItems = allItems.filter(i => i.age_days < 30);
+    } else if (currentCategory === 'aged') {
+      allItems = allItems.filter(i => i.age_days >= 30);
+    } else if (currentCategory === 'premium') {
+      allItems = allItems.filter(i => i.is_premium && i.premium_days >= 1);
+    }
     
     if (sortSelect.value === 'low') allItems.sort((a, b) => a.price_stars - b.price_stars);
     else if (sortSelect.value === 'high') allItems.sort((a, b) => b.price_stars - a.price_stars);
@@ -80,7 +64,6 @@ async function load() {
   }
 }
 
-// ФУНКЦИЯ РЕНДЕРА (рисует только кусок)
 function renderItems() {
   if (allItems.length === 0) {
     list.innerHTML = '<div class="empty-msg">Ничего не найдено</div>';
@@ -95,9 +78,9 @@ function renderItems() {
     if (days >= 30 && days < 365) ageText = `${Math.floor(days / 30)} мес.`;
     else if (days >= 365) ageText = `${Math.floor(days / 365)} г.`;
 
-    let spamBadge = i.spamblock ? `<span class="badge spam">${TEXTS[currentLang].spam}</span>` : `<span class="badge clean">${TEXTS[currentLang].clean}</span>`;
+    let spamBadge = i.spamblock ? `<span class="badge spam">Спамблок</span>` : `<span class="badge clean">Без спамблока</span>`;
     let premHtml = i.is_premium ? `<span class="premium">⭐ Premium: ${Math.floor(i.premium_days)} дн.</span>` : '';
-    let displayCode = i.country_code && i.country_code !== "+" ? i.country_code : "Код скрыт";
+    let displayCode = i.country_code ? i.country_code : "Скрыт";
 
     return `
       <div class="card">
@@ -112,32 +95,29 @@ function renderItems() {
         </div>
         <div class="details">
           ${spamBadge}
-          <span>${TEXTS[currentLang].age}: <span class="highlight">${ageText}</span></span>
+          <span>Отлега: <span class="highlight">${ageText}</span></span>
           ${premHtml}
         </div>
         <div class="card-footer">
           <div class="price">${i.price_stars} <span>⭐</span></div>
-          <button class="buy-btn" onclick="buy(${i.item_id}, ${i.price_stars})">${TEXTS[currentLang].buy}</button>
+          <button class="buy-btn" onclick="buy(${i.item_id}, ${i.price_stars})">Купить</button>
         </div>
       </div>
     `;
   }).join('');
 
-  // Если есть еще аккаунты, добавляем кнопку "Показать еще"
   if (allItems.length > renderCount) {
-    html += `<button class="load-more-btn" onclick="loadMore()">${TEXTS[currentLang].load_more} (${allItems.length - renderCount})</button>`;
+    html += `<button class="load-more-btn" onclick="loadMore()">Показать еще (${allItems.length - renderCount})</button>`;
   }
 
   list.innerHTML = html;
 }
 
-// ФУНКЦИЯ ПОДГРУЗКИ ПРИ НАЖАТИИ НА КНОПКУ
 function loadMore() {
   renderCount += ITEMS_PER_PAGE;
   renderItems();
 }
 
-// Покупаем
 async function buy(itemId, price) {
   tg.showPopup({ title: 'Подтверждение', message: `Купить аккаунт за ${price} ⭐?`, buttons: [{id: 'cancel', type: 'cancel', text: 'Отмена'}, {id: 'ok', type: 'default', text: 'Купить'}] }, async function(id) {
     if (id === 'ok') {
@@ -152,6 +132,5 @@ async function buy(itemId, price) {
   });
 }
 
-// Слушатели
 input.addEventListener('input', debouncedLoad);
 load();
